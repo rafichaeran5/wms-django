@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-header">
+
+<h2>Dashboard</h2>
+
+</div>
+
+<div class="dashboard-grid">
+
+<div class="card dashboard-card">
+
+<div class="card-icon">
+📦
+</div>
+
+<div class="card-info">
+
+<div class="card-title">
+Products
+</div>
+
+<div class="card-value">
+{{ product_count }}
+</div>
+
+</div>
+
+</div>
+
+<div class="card dashboard-card">
+
+<div class="card-icon">
+🧾
+</div>
+
+<div class="card-info">
+
+<div class="card-title">
+Batches
+</div>
+
+<div class="card-value">
+{{ batch_count }}
+</div>
+
+</div>
+
+</div>
+
+<div class="card dashboard-card">
+
+<div class="card-icon">
+📊
+</div>
+
+<div class="card-info">
+
+<div class="card-title">
+Inventory Records
+</div>
+
+<div class="card-value">
+{{ inventory_count }}
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

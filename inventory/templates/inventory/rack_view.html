@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="rack-header">
+
+<h2>Rack {{ rack.code }}</h2>
+
+</div>
+
+{% for level in rack_layout %}
+
+<div class="rack-level">
+
+<h3>Level {{ level.level }}</h3>
+
+<div class="rack-scroll">
+
+<table class="rack-table">
+
+{% for row in level.rows %}
+<tr>
+
+{% for cell in row %}
+
+<td class="rack-cell {% if cell.has_stock %}rack-filled{% else %}rack-empty{% endif %}">
+
+{% if cell.bin_id %}
+
+<a href="/inventory/bin/{{ cell.bin_id }}/" class="rack-link">
+
+<div class="rack-code">
+
+{{ cell.code }}
+
+</div>
+
+{% if cell.has_stock %}
+
+<div class="rack-status stock">
+
+STOCK
+
+</div>
+
+{% else %}
+
+<div class="rack-status empty">
+
+EMPTY
+
+</div>
+
+{% endif %}
+
+</a>
+
+{% else %}
+
+<div class="rack-code">
+
+{{ cell.code }}
+
+</div>
+
+<div class="rack-status empty">
+
+EMPTY
+
+</div>
+
+{% endif %}
+
+</td>
+
+{% endfor %}
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

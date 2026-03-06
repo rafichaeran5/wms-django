@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+<h2>Inventory</h2>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="card search-card">
+
+<form method="get" class="search-form">
+
+<input
+type="text"
+name="bin_code"
+class="scan-input"
+placeholder="Scan bin or enter product"
+autofocus
+>
+
+<button class="btn-primary">
+Search
+</button>
+
+</form>
+
+</div>
+
+<!-- RACK LIST -->
+
+<div class="card">
+
+<h3>Warehouse Racks</h3>
+
+<div class="rack-grid">
+
+{% for rack in racks %}
+
+<a
+href="/inventory/rack/{{ rack.code }}/"
+class="rack-card"
+>
+
+<div class="rack-title">
+Rack {{ rack.code }}
+</div>
+
+<div class="rack-icon">
+📦
+</div>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

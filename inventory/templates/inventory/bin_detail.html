@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="bin-header">
+
+<h2>Bin {{ bin.full_bin_code }}</h2>
+
+</div>
+
+<div class="card">
+
+<div class="table-scroll">
+
+<table class="inventory-table">
+
+<thead>
+
+<tr>
+<th>Image</th>
+<th>Product</th>
+<th>Batch</th>
+<th>Qty</th>
+<th>Received</th>
+<th>Upload Image</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for inv in inventories %}
+
+<tr>
+
+<td class="image-cell">
+
+{% if inv.batch.product.image %}
+<img src="{{ inv.batch.product.image.url }}" class="product-img">
+{% else %}
+<img src="{% static 'img/no-image.png' %}" class="product-img">
+{% endif %}
+
+</td>
+
+<td class="product-code">
+
+{{ inv.batch.product.part_number }}
+
+</td>
+
+<td>
+
+{{ inv.batch.batch_number }}
+
+</td>
+
+<td class="qty">
+
+{{ inv.quantity }}
+
+</td>
+
+<td>
+
+{{ inv.batch.received_date }}
+
+</td>
+
+<td>
+
+<form method="post"
+      enctype="multipart/form-data"
+      action="/product/{{ inv.batch.product.id }}/upload-image/"
+      class="upload-form">
+
+{% csrf_token %}
+
+<input type="file" name="image" class="file-input">
+
+<button class="upload-btn">
+
+Upload
+
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

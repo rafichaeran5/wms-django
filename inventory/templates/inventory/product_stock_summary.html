@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="product-header">
+
+<div class="product-info">
+
+<h2>Product {{ product.part_number }}</h2>
+
+<div class="product-total">
+
+Total Stock :
+<span class="total-qty">
+{{ total_qty }}
+</span>
+
+</div>
+
+</div>
+
+{% if product.image %}
+
+<img src="{{ product.image.url }}" class="product-summary-img">
+
+{% else %}
+
+<img src="{% static 'img/no-image.png' %}" class="product-summary-img">
+
+{% endif %}
+
+</div>
+
+<div class="card">
+
+<div class="table-scroll">
+
+<table class="inventory-table">
+
+<thead>
+
+<tr>
+<th>Bin</th>
+<th>Rack</th>
+<th>Batch</th>
+<th>Qty</th>
+<th>Received Date</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for inv in inventories %}
+
+<tr>
+
+<td>
+
+<a href="/inventory/bin/{{ inv.bin.id }}/" class="bin-link">
+
+{{ inv.bin.full_bin_code }}
+
+</a>
+
+</td>
+
+<td>
+
+Rack {{ inv.bin.rack.code }}
+
+</td>
+
+<td>
+
+{{ inv.batch.batch_number }}
+
+</td>
+
+<td class="qty">
+
+{{ inv.quantity }}
+
+</td>
+
+<td>
+
+{{ inv.batch.received_date }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}
